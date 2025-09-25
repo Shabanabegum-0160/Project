@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Food Delivery Dashboard</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f7f7f7;
+    }
+
+    .dashboard {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 220px;
+      background-color: #2c3e50;
+      color: white;
+      padding: 20px;
+    }
+
+    .sidebar h2 {
+      margin-top: 0;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar li {
+      margin: 15px 0;
+      cursor: pointer;
+    }
+
+    .main {
+      flex: 1;
+      padding: 20px;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .card h3 {
+      margin-top: 0;
+    }
+
+    .orders-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .orders-table th, .orders-table td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+
+    .orders-table th {
+      background-color: #f0f0f0;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- React + ReactDOM -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+
+  <!-- Babel Compiler -->
+  <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+  <!-- React JSX Code -->
+  <script type="text/babel">
+    const Sidebar = () => (
+      <div className="sidebar">
+        <h2>FoodieAdmin</h2>
+        <ul>
+          <li>🏠 Dashboard</li>
+          <li>📦 Orders</li>
+          <li>🍔 Restaurants</li>
+          <li>👤 Customers</li>
+          <li>⚙️ Settings</li>
+        </ul>
+      </div>
+    );
+
+    const OrderRow = ({ order }) => (
+      <tr>
+        <td>{order.id}</td>
+        <td>{order.customer}</td>
+        <td>{order.restaurant}</td>
+        <td>{order.status}</td>
+      </tr>
+    );
+
+    const Dashboard = () => {
+      const orders = [
+        { id: '001', customer: 'Alice', restaurant: 'Pizza Palace', status: 'Delivered' },
+        { id: '002', customer: 'Bob', restaurant: 'Sushi World', status: 'On the way' },
+        { id: '003', customer: 'Charlie', restaurant: 'Burger Town', status: 'Preparing' },
+      ];
+
+      return (
+        <div className="dashboard">
+          <Sidebar />
+          <div className="main">
+            <div className="card">
+              <h3>Welcome, Admin!</h3>
+              <p>Here is the current summary of food orders.</p>
+            </div>
+
+            <div className="card">
+              <h3>Recent Orders</h3>
+              <table className="orders-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Restaurant</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {orders.map(order => (
+                    <OrderRow key={order.id} order={order} />
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      );
+    };
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<Dashboard />);
+  </script>
+</body>
+</html>
